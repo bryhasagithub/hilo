@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 320px;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 13px;
+        margin: 0;
+        padding: 14px;
+        background: #1a1a1e;
+        color: #e4e4e7;
+      }
+      h1 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 12px 0;
+        color: #fff;
+      }
+      .section {
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #71717a;
+        margin-bottom: 6px;
+      }
+      .balance-box {
+        background: #27272a;
+        border-radius: 8px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .balance-label {
+        color: #a1a1aa;
+      }
+      .balance-value {
+        font-weight: 600;
+        font-size: 15px;
+        color: #22c55e;
+      }
+      .balance-value.unknown {
+        color: #71717a;
+      }
+      .btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: none;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        width: 100%;
+      }
+      .btn-start {
+        background: #22c55e;
+        color: #fff;
+      }
+      .btn-start:hover {
+        background: #16a34a;
+      }
+      .btn-stop {
+        background: #ef4444;
+        color: #fff;
+      }
+      .btn-stop:hover {
+        background: #dc2626;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        align-items: center;
+      }
+      .row label {
+        flex: 0 0 100px;
+        color: #a1a1aa;
+      }
+      .row input[type="number"] {
+        flex: 1;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #3f3f46;
+        background: #27272a;
+        color: #fff;
+        font-size: 13px;
+      }
+      .row input:focus {
+        outline: none;
+        border-color: #22c55e;
+      }
+      .speed-select {
+        flex: 1;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #3f3f46;
+        background: #27272a;
+        color: #fff;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .speed-select:focus {
+        outline: none;
+        border-color: #22c55e;
+      }
+      .radio-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .radio-group label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        flex: 0 0 auto;
+      }
+      .hint {
+        font-size: 11px;
+        color: #71717a;
+        margin-top: 6px;
+      }
+      .hotkeys {
+        font-size: 11px;
+        color: #71717a;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Nuts.gg Hi-Lo Auto</h1>
+
+    <div class="section">
+      <div class="section-title">Balance</div>
+      <div class="balance-box">
+        <span class="balance-label">Wallet</span>
+        <span class="balance-value" id="balance">—</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Automation</div>
+      <div class="row">
+        <label>Speed</label>
+        <select id="choiceDelay" class="speed-select">
+          <option value="0">No delay</option>
+          <option value="250">¼ second</option>
+          <option value="500">½ second</option>
+          <option value="1000">1 second</option>
+          <option value="2000">2 seconds</option>
+        </select>
+      </div>
+
+      <button class="btn btn-start" id="btnStart" style="margin-top: 8px">
+        Start auto Hi-Lo
+      </button>
+      <button
+        class="btn btn-stop"
+        id="btnStop"
+        style="display: none; margin-top: 6px"
+      >
+        Stop auto Hi-Lo
+      </button>
+      <div class="hotkeys">
+        Hotkeys: Q = higher/same, W = lower/same, R = cashout, Space = new game,
+        E = skip card
+      </div>
+      <div class="hint">
+        If Start does nothing, reload the nuts.gg tab once.
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Cash out when</div>
+      <div class="row">
+        <label>Multiplier ≥</label>
+        <input
+          type="number"
+          id="cashoutMultiplier"
+          placeholder="e.g. 2"
+          min="0"
+          step="0.01"
+        />
+      </div>
+      <div class="hint">OR</div>
+      <div class="row" style="margin-top: 10px">
+        <label>Value ≥</label>
+        <input
+          type="number"
+          id="cashoutValue"
+          placeholder="e.g. 1.5"
+          min="0"
+          step="0.01"
+        />
+      </div>
+      <div class="radio-group">
+        <label
+          ><input type="radio" name="cashoutUnit" value="usd" checked />
+          USD</label
+        >
+        <label><input type="radio" name="cashoutUnit" value="sol" /> SOL</label>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

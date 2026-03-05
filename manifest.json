@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Nuts.gg Hi-Lo Auto",
+  "version": "1.0.0",
+  "description": "Auto-play Hi-Lo on nuts.gg with optimal choices and configurable cash-out thresholds.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://nuts.gg/*", "https://*.nuts.gg/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hi-Lo Auto"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://nuts.gg/*", "https://*.nuts.gg/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
